@@ -12,12 +12,12 @@ namespace EasyImportAccesser
     [InitializeOnLoad]
     public static class ProjectOverlay
     {
-        // ハイライトカラー（最新から順に：赤、オレンジ、黄色）
+        // ハイライトカラー（最新から順に：赤、オレンジ、グレー）
         private static readonly Color[] highlightColors = new Color[]
         {
             new Color(1.6f, 0f, 0f, 1f),        // 赤（最新バッチ）
             new Color(1.6f, 0.8f, 0f, 1f),      // オレンジ（1つ前のバッチ）
-            new Color(1.6f, 1.6f, 0f, 1f)       // 黄色（2つ前のバッチ）
+            new Color(0.8f, 0.8f, 0.8f, 1f)     // グレー（2つ前のバッチ）
         };
 
         /// <summary>

@@ -4,7 +4,8 @@
     <ui:VisualElement class="dennoko-header">
         <ui:VisualElement class="dennoko-header-titlegroup">
             <ui:Label text="EASY IMPORT ACCESSOR" class="dennoko-title" />
-            <ui:Label name="version-label" text="v0.1.0" class="dennoko-version-label" />
+            <ui:Label name="version-label" text="" class="dennoko-version-label" />
+            <ui:Button name="version-reload-button" text="↻" class="dennoko-version-reload-button" />
         </ui:VisualElement>
         <ui:Button name="settings-button" text="設定" class="dennoko-button-secondary eia-fixed-button" />
     </ui:VisualElement>

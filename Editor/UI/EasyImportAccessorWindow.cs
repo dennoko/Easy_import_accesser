@@ -12,8 +12,15 @@ namespace EasyImportAccessor
     /// </summary>
     public class EasyImportAccessorWindow : EditorWindow
     {
-        private const string Version = "v0.1.0";
         private const int PageSize = 50;
+
+        private Label versionLabel;
+        private Button versionReloadButton;
+        private DennokoVersionChecker.Result _versionResult = new DennokoVersionChecker.Result
+        {
+            State = DennokoVersionChecker.State.Checking,
+            LocalVersion = "0.1.0"
+        };
 
         private enum SortMode
         {
@@ -141,7 +148,18 @@ namespace EasyImportAccessor
             backButton = root.Q<Button>("back-button");
             labelFilterRow = root.Q<VisualElement>("label-filter-row");
 
-            root.Q<Label>("version-label").text = Version;
+            versionLabel = root.Q<Label>("version-label");
+            versionReloadButton = root.Q<Button>("version-reload-button");
+            if (versionReloadButton != null)
+            {
+                versionReloadButton.tooltip = "アップデートを再確認";
+                versionReloadButton.clicked += () =>
+                {
+                    EasyImportAccessorVersion.ForceRecheck();
+                    LoadVersionResultFromSessionState();
+                };
+            }
+            StartVersionCheck();
 
             tabImportButton = root.Q<Button>("tab-import");
             tabUpdateButton = root.Q<Button>("tab-update");
@@ -709,6 +727,72 @@ namespace EasyImportAccessor
                 if (atlasTextures[i] != null)
                     atlasTextures[i].hideFlags = HideFlags.HideAndDontSave;
             }
+        }
+
+        // ---------------------------------------------------------- version check
+
+        private void StartVersionCheck()
+        {
+            LoadVersionResultFromSessionState();
+            EasyImportAccessorVersion.StartCheckBackgroundTask();
+        }
+
+        internal void LoadVersionResultFromSessionState()
+        {
+            string local  = EasyImportAccessorVersion.Current;
+            string latest = SessionState.GetString(EasyImportAccessorVersion.VerCheckLatestKey, string.Empty);
+            bool   done   = SessionState.GetBool(EasyImportAccessorVersion.VerCheckDoneKey, false);
+            bool   error  = SessionState.GetBool(EasyImportAccessorVersion.VerCheckErrorKey, false);
+
+            DennokoVersionChecker.State state;
+            if (!done)
+                state = DennokoVersionChecker.State.Checking;
+            else if (error || string.IsNullOrEmpty(latest))
+                state = DennokoVersionChecker.State.Error;
+            else if (DennokoVersionChecker.IsUpdateAvailable(latest, local))
+                state = DennokoVersionChecker.State.UpdateAvailable;
+            else
+                state = DennokoVersionChecker.State.UpToDate;
+
+            _versionResult = new DennokoVersionChecker.Result
+            {
+                State = state,
+                LocalVersion = local,
+                LatestVersion = latest,
+                Url = SessionState.GetString(EasyImportAccessorVersion.VerCheckUrlKey, string.Empty),
+                Message = SessionState.GetString(EasyImportAccessorVersion.VerCheckMessageKey, string.Empty)
+            };
+            ApplyVersionLabel();
+        }
+
+        private void ApplyVersionLabel()
+        {
+            if (versionLabel == null) return;
+
+            var r = _versionResult;
+            string baseText = "v" + r.LocalVersion;
+            string text;
+            bool update = false, error = false;
+            switch (r.State)
+            {
+                case DennokoVersionChecker.State.UpdateAvailable:
+                    text = baseText + "  " + $"更新あり ({r.LatestVersion})";
+                    update = true;
+                    break;
+                case DennokoVersionChecker.State.Error:
+                    text = baseText + "  " + "最新版を取得できません";
+                    error = true;
+                    break;
+                case DennokoVersionChecker.State.Checking:
+                    text = baseText + "  " + "確認中...";
+                    break;
+                default: // UpToDate
+                    text = baseText;
+                    break;
+            }
+            versionLabel.text = text;
+            versionLabel.EnableInClassList("dennoko-version-label--update", update);
+            versionLabel.EnableInClassList("dennoko-version-label--error", error);
         }
     }
 }

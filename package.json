@@ -1,0 +1,7 @@
+{
+  "name": "com.dennoko.easy-import-accesser",
+  "version": "0.1.0",
+  "displayName": "Easy Import Accesser",
+  "description": "Unity editor extension to manage and quickly access imported assets.",
+  "unity": "2022.3"
+}

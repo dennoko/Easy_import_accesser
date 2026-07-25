@@ -1,0 +1,31 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+
+    <ui:VisualElement class="dennoko-card eia-card">
+
+        <ui:VisualElement class="eia-card-top">
+            <ui:VisualElement name="category-bar" class="eia-category-bar" />
+            <ui:VisualElement class="eia-card-title-group">
+                <ui:Label name="title" class="eia-card-title" />
+                <ui:Label name="subtitle" class="eia-card-subtitle" />
+            </ui:VisualElement>
+            <ui:Label name="timestamp" class="eia-card-timestamp" />
+            <ui:Button name="favorite-button" text="★" class="eia-icon-button" />
+            <ui:Button name="delete-button" text="✕" class="eia-icon-button" />
+        </ui:VisualElement>
+
+        <ui:VisualElement name="chip-row" class="eia-chip-row" />
+
+        <ui:VisualElement class="eia-card-actions">
+            <ui:Button name="select-button" text="選択" class="dennoko-button-secondary eia-card-action" />
+            <ui:Button name="reveal-button" text="フォルダを開く" class="dennoko-button-secondary eia-card-action" />
+            <ui:Button name="add-label-button" text="＋ ラベル" class="dennoko-button-secondary eia-card-action" />
+            <ui:Button name="relabel-button" text="再スキャン" class="dennoko-button-secondary eia-card-action" />
+            <ui:VisualElement class="eia-spacer" />
+            <ui:Button name="expand-button" text="▼ 中身" class="dennoko-button-secondary eia-card-action" />
+        </ui:VisualElement>
+
+        <ui:ScrollView name="tree-container" class="eia-tree eia-hidden" />
+
+    </ui:VisualElement>
+
+</ui:UXML>

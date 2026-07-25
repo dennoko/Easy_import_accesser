@@ -1,0 +1,119 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+
+    <!-- ヘッダー -->
+    <ui:VisualElement class="dennoko-header">
+        <ui:VisualElement class="dennoko-header-titlegroup">
+            <ui:Label text="EASY IMPORT ACCESSOR" class="dennoko-title" />
+            <ui:Label name="version-label" text="v0.1.0" class="dennoko-version-label" />
+        </ui:VisualElement>
+        <ui:Button name="settings-button" text="設定" class="dennoko-button-secondary eia-fixed-button" />
+    </ui:VisualElement>
+    <ui:VisualElement class="dennoko-separator" />
+
+    <!-- 一覧ビュー -->
+    <ui:VisualElement name="library-view" class="eia-grow">
+
+        <ui:VisualElement class="eia-toolbar">
+            <ui:VisualElement class="eia-toolbar-row">
+                <ui:Button name="tab-import" text="インポート" class="dennoko-button-secondary eia-fixed-button" />
+                <ui:Button name="tab-update" text="更新" class="dennoko-button-secondary eia-fixed-button" />
+                <ui:Button name="tab-all" text="すべて" class="dennoko-button-secondary eia-fixed-button" />
+                <ui:VisualElement class="eia-spacer" />
+                <ui:Button name="review-button" text="要確認" class="dennoko-button-secondary eia-fixed-button" />
+                <ui:Button name="favorite-filter-button" text="★" class="dennoko-button-secondary eia-fixed-button" />
+            </ui:VisualElement>
+
+            <ui:VisualElement class="eia-toolbar-row">
+                <ui:TextField name="search-field" label="検索" class="eia-grow" />
+                <ui:DropdownField name="sort-field" class="eia-sort-field" />
+                <ui:Button name="clear-filter-button" text="解除" class="dennoko-button-secondary eia-fixed-button" />
+            </ui:VisualElement>
+
+            <ui:VisualElement name="label-filter-row" class="eia-chip-row" />
+        </ui:VisualElement>
+
+        <ui:VisualElement class="dennoko-separator" />
+
+        <ui:ScrollView name="record-scroll" class="dennoko-scroll">
+            <ui:VisualElement name="record-list" />
+            <ui:Button name="more-button" text="さらに表示" class="dennoko-button-secondary eia-more-button" />
+            <ui:Label name="empty-label" text="まだインポート履歴がありません。" class="eia-empty" />
+        </ui:ScrollView>
+
+    </ui:VisualElement>
+
+    <!-- 設定ビュー -->
+    <ui:VisualElement name="settings-view" class="eia-grow eia-hidden">
+        <ui:ScrollView class="dennoko-scroll">
+
+            <ui:VisualElement class="dennoko-card">
+                <ui:Label text="検知" class="dennoko-section-title dennoko-card-header" />
+                <ui:IntegerField name="min-files-field" label="製品とみなす最小ファイル数" />
+                <ui:Label class="eia-hint"
+                    text="既存フォルダへこの数未満のファイルが増えただけの場合は、製品インポートではなく更新として記録します。新しいフォルダごと入ってきた場合は常に製品として記録します。" />
+                <ui:VisualElement class="eia-settings-row">
+                    <ui:Button name="rebuild-baseline-button" text="ベースラインを再構築"
+                        class="dennoko-button-secondary" />
+                    <ui:Button name="import-folder-button" text="選択フォルダを履歴に取り込む"
+                        class="dennoko-button-secondary" />
+                </ui:VisualElement>
+                <ui:Label class="eia-hint"
+                    text="ベースライン再構築: 現在プロジェクトにある全アセットを「既知」として登録し直します。検知がずれたときに使ってください。" />
+            </ui:VisualElement>
+
+            <ui:VisualElement class="dennoko-card">
+                <ui:Label text="無視パス" class="dennoko-section-title dennoko-card-header" />
+                <ui:VisualElement name="ignore-list" />
+                <ui:VisualElement class="eia-settings-row">
+                    <ui:TextField name="ignore-input" label="追加" class="eia-grow" />
+                    <ui:Button name="ignore-add-button" text="追加"
+                        class="dennoko-button-secondary eia-fixed-button" />
+                </ui:VisualElement>
+                <ui:Label class="eia-hint"
+                    text="glob 形式で指定します（* はフォルダを跨がず、** は跨ぎます）。例: Assets/ZZZ_GeneratedAssets/**" />
+            </ui:VisualElement>
+
+            <ui:VisualElement class="dennoko-card">
+                <ui:Label text="ハイライト" class="dennoko-section-title dennoko-card-header" />
+                <ui:Toggle name="highlight-toggle" label="Project ウィンドウで枠線を表示" />
+                <ui:SliderInt name="highlight-levels-slider" label="色分けする直近バッチ数"
+                    low-value="1" high-value="3" show-input-field="true" />
+            </ui:VisualElement>
+
+            <ui:VisualElement class="dennoko-card">
+                <ui:Label text="ユーザー定義ラベル" class="dennoko-section-title dennoko-card-header" />
+                <ui:VisualElement name="custom-label-list" />
+                <ui:VisualElement class="eia-settings-row">
+                    <ui:TextField name="custom-label-input" label="名前" class="eia-grow" />
+                    <uie:ColorField name="custom-label-color" class="eia-fixed-button" />
+                    <ui:Button name="custom-label-add-button" text="追加"
+                        class="dennoko-button-secondary eia-fixed-button" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <ui:VisualElement class="dennoko-card">
+                <ui:Label text="データ" class="dennoko-section-title dennoko-card-header" />
+                <ui:Label name="store-path-label" class="eia-hint" />
+                <ui:VisualElement class="eia-settings-row">
+                    <ui:Button name="clear-updates-button" text="更新履歴を消去"
+                        class="dennoko-button-secondary" />
+                    <ui:Button name="clear-all-button" text="履歴をすべて消去"
+                        class="dennoko-button-secondary" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+        </ui:ScrollView>
+    </ui:VisualElement>
+
+    <ui:VisualElement class="dennoko-separator" />
+
+    <!-- フッター -->
+    <ui:VisualElement class="dennoko-card dennoko-footer eia-footer">
+        <ui:Label name="summary-label" text="" class="eia-summary" />
+        <ui:VisualElement class="eia-spacer" />
+        <ui:Button name="back-button" text="一覧へ戻る" class="dennoko-button-secondary eia-fixed-button eia-hidden" />
+    </ui:VisualElement>
+
+    <ui:Label name="status-label" text="Ready" class="dennoko-status" />
+
+</ui:UXML>

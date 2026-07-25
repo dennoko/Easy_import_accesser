@@ -1,0 +1,364 @@
+/* ============================================================
+   EasyImportAccessor.uss
+   Easy Import Accessor 固有のスタイル。
+
+   DennokoTheme.uss を読み込んだ後に適用する追加分。
+   - セレクタは必ず .dennoko-root を前置する（詳細度で汎用リセットに勝たせる）
+   - カラーは USS 変数を経由する。ラベル色もここで変数として定義する
+   ============================================================ */
+
+/* ─── ラベル色（LabelCatalog の組み込みラベルと 1:1 で対応） ───
+   ここが組み込みラベル色の正。C# 側 LabelDefinition.colorHex は
+   ユーザー定義ラベルとフォールバック用。 */
+.dennoko-root {
+    --eia-label-avatar: #64b5f6;
+    --eia-label-clothing: #ba68c8;
+    --eia-label-accessory: #4dd0e1;
+    --eia-label-world: #81c784;
+    --eia-label-tool: #ffb74d;
+    --eia-label-shader: #f06292;
+    --eia-label-animation: #9575cd;
+    --eia-label-texture-asset: #4db6ac;
+    --eia-label-audio: #a1887f;
+    --eia-label-model: #90a4ae;
+    --eia-label-unclassified: #757575;
+    --eia-label-content: #8f9ba6;
+    --eia-label-physbone: #7986cb;
+    --eia-label-modular-avatar: #4fc3f7;
+    --eia-label-variants: #ffd54f;
+}
+
+/* ─── 汎用ユーティリティ ───────────────────────────────── */
+
+/* 伸びて縮む。flex-grow だけだと隣の固定幅ボタンが枠外へ押し出される */
+.dennoko-root .eia-grow {
+    flex-grow: 1;
+    flex-shrink: 1;
+    overflow: hidden;
+}
+
+.dennoko-root .eia-spacer {
+    flex-grow: 1;
+    flex-shrink: 1;
+}
+
+.dennoko-root .eia-row {
+    flex-direction: row;
+    align-items: center;
+}
+
+.dennoko-root .unity-button.eia-fixed-button {
+    flex-shrink: 0;
+}
+
+.dennoko-root .eia-hidden {
+    display: none;
+}
+
+/* ─── ツールバー ───────────────────────────────────────── */
+
+.dennoko-root .eia-toolbar {
+    flex-shrink: 0;
+    padding: 2px 4px 6px 4px;
+}
+
+.dennoko-root .eia-toolbar-row {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 2px;
+}
+
+.dennoko-root .eia-toolbar-row .unity-base-field {
+    flex-grow: 1;
+    flex-shrink: 1;
+    margin: 2px 4px;
+}
+
+/* 検索欄のプレースホルダー的な補足 */
+.dennoko-root .eia-search-label {
+    font-size: 11px;
+    margin-left: 8px;
+    flex-shrink: 0;
+}
+
+.dennoko-root .eia-sort-field {
+    max-width: 150px;
+    flex-grow: 0;
+    flex-shrink: 0;
+}
+
+/* ─── ラベルチップ ─────────────────────────────────────── */
+
+.dennoko-root .eia-chip-row {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-top: 2px;
+}
+
+.dennoko-root .unity-button.eia-chip {
+    flex-direction: row;
+    align-items: center;
+    flex-shrink: 0;
+    background-color: var(--dennoko-surface-1);
+    border-color: var(--dennoko-outline);
+    border-width: 1px;
+    border-radius: 10px;
+    padding: 1px 8px 1px 5px;
+    margin: 2px 3px;
+    height: 20px;
+    font-size: 10px;
+    color: var(--dennoko-text-secondary);
+}
+
+.dennoko-root .unity-button.eia-chip:hover {
+    background-color: var(--dennoko-surface-2);
+    color: var(--dennoko-text-primary);
+}
+
+/* フィルタで選択中のチップは青枠で示す（背景の明度差だけでは判別しづらいため） */
+.dennoko-root .unity-button.eia-chip.dennoko-button-active {
+    border-color: var(--dennoko-semantic-info);
+    color: var(--dennoko-text-primary);
+}
+
+/* 推定ラベル: 文字を落として未確定であることを示す */
+.dennoko-root .unity-button.eia-chip.eia-chip--tentative {
+    color: var(--dennoko-text-tertiary);
+    border-color: var(--dennoko-text-disabled);
+}
+
+/* チップ内の文字（Button の子 Label なので直接指定して継承色に勝たせる） */
+.dennoko-root .eia-chip .eia-chip-label {
+    font-size: 10px;
+    color: var(--dennoko-text-secondary);
+}
+
+.dennoko-root .eia-chip--tentative .eia-chip-label {
+    color: var(--dennoko-text-tertiary);
+}
+
+/* チップ左端の色ドット。色はラベルごとの変数 or C# からのデータ色 */
+.dennoko-root .eia-chip-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 4px;
+    margin-right: 5px;
+    flex-shrink: 0;
+    background-color: var(--eia-label-content);
+}
+
+.dennoko-root .eia-chip-dot--avatar { background-color: var(--eia-label-avatar); }
+.dennoko-root .eia-chip-dot--clothing { background-color: var(--eia-label-clothing); }
+.dennoko-root .eia-chip-dot--accessory { background-color: var(--eia-label-accessory); }
+.dennoko-root .eia-chip-dot--world { background-color: var(--eia-label-world); }
+.dennoko-root .eia-chip-dot--tool { background-color: var(--eia-label-tool); }
+.dennoko-root .eia-chip-dot--shader { background-color: var(--eia-label-shader); }
+.dennoko-root .eia-chip-dot--animation { background-color: var(--eia-label-animation); }
+.dennoko-root .eia-chip-dot--texture-asset { background-color: var(--eia-label-texture-asset); }
+.dennoko-root .eia-chip-dot--audio { background-color: var(--eia-label-audio); }
+.dennoko-root .eia-chip-dot--model { background-color: var(--eia-label-model); }
+.dennoko-root .eia-chip-dot--unclassified { background-color: var(--eia-label-unclassified); }
+.dennoko-root .eia-chip-dot--f-physbone { background-color: var(--eia-label-physbone); }
+.dennoko-root .eia-chip-dot--f-modular-avatar { background-color: var(--eia-label-modular-avatar); }
+.dennoko-root .eia-chip-dot--f-variants { background-color: var(--eia-label-variants); }
+
+/* ─── レコードカード ───────────────────────────────────── */
+
+.dennoko-root .eia-card {
+    padding: 10px 12px 8px 12px;
+    margin: 0 8px 8px 8px;
+}
+
+/* 更新レーンのカードは主張を弱める */
+.dennoko-root .eia-card--update {
+    background-color: var(--dennoko-surface-0);
+}
+
+.dennoko-root .eia-card-top {
+    flex-direction: row;
+    align-items: center;
+}
+
+/* 主分類を表す左端の縦バー */
+.dennoko-root .eia-category-bar {
+    width: 4px;
+    height: 26px;
+    border-radius: 2px;
+    margin-right: 8px;
+    flex-shrink: 0;
+    background-color: var(--eia-label-unclassified);
+}
+
+.dennoko-root .eia-card-title-group {
+    flex-grow: 1;
+    flex-shrink: 1;
+    overflow: hidden;
+}
+
+.dennoko-root .eia-card-title {
+    font-size: 13px;
+    -unity-font-style: bold;
+    color: var(--dennoko-text-primary);
+}
+
+.dennoko-root .eia-card-subtitle {
+    font-size: 10px;
+    color: var(--dennoko-text-tertiary);
+}
+
+.dennoko-root .eia-card-timestamp {
+    font-size: 10px;
+    color: var(--dennoko-text-tertiary);
+    margin-left: 8px;
+    flex-shrink: 0;
+}
+
+.dennoko-root .unity-button.eia-icon-button {
+    width: 24px;
+    height: 20px;
+    padding: 0;
+    margin: 0 0 0 4px;
+    flex-shrink: 0;
+    font-size: 11px;
+    background-color: transparent;
+    border-width: 0;
+    color: var(--dennoko-text-tertiary);
+}
+
+.dennoko-root .unity-button.eia-icon-button:hover {
+    color: var(--dennoko-text-primary);
+    background-color: var(--dennoko-surface-2);
+}
+
+.dennoko-root .unity-button.eia-icon-button.eia-icon-button--on {
+    color: var(--dennoko-semantic-warning);
+}
+
+.dennoko-root .eia-card-actions {
+    flex-direction: row;
+    align-items: center;
+    margin-top: 4px;
+}
+
+.dennoko-root .unity-button.eia-card-action {
+    font-size: 10px;
+    height: 22px;
+    padding: 2px 8px;
+    margin: 2px 3px 0 0;
+    flex-shrink: 0;
+    color: var(--dennoko-text-secondary);
+}
+
+.dennoko-root .unity-button.eia-card-action:hover {
+    color: var(--dennoko-text-primary);
+}
+
+/* ─── 中身のツリー ─────────────────────────────────────── */
+
+.dennoko-root .eia-tree {
+    margin-top: 6px;
+    border-top-width: 1px;
+    border-top-color: var(--dennoko-outline);
+    padding-top: 6px;
+    max-height: 320px;
+}
+
+.dennoko-root .unity-button.eia-tree-item {
+    flex-direction: row;
+    align-items: center;
+    background-color: transparent;
+    border-width: 0;
+    border-radius: 3px;
+    padding: 1px 4px;
+    margin: 0;
+    height: 18px;
+    font-size: 10px;
+    color: var(--dennoko-text-secondary);
+    -unity-text-align: middle-left;
+}
+
+.dennoko-root .unity-button.eia-tree-item:hover {
+    background-color: var(--dennoko-surface-2);
+    color: var(--dennoko-text-primary);
+}
+
+.dennoko-root .eia-tree-icon {
+    width: 14px;
+    height: 14px;
+    margin-right: 4px;
+    flex-shrink: 0;
+}
+
+.dennoko-root .eia-tree-item .unity-text-element {
+    font-size: 10px;
+    color: var(--dennoko-text-secondary);
+}
+
+.dennoko-root .eia-tree-item:hover .unity-text-element {
+    color: var(--dennoko-text-primary);
+}
+
+/* 既に存在しないアセット */
+.dennoko-root .unity-button.eia-tree-item.eia-tree-item--missing {
+    color: var(--dennoko-text-disabled);
+}
+
+.dennoko-root .eia-tree-folder {
+    font-size: 10px;
+    -unity-font-style: bold;
+    color: var(--dennoko-text-tertiary);
+    padding: 2px 4px;
+    margin-top: 2px;
+}
+
+.dennoko-root .eia-tree-more {
+    font-size: 10px;
+    color: var(--dennoko-text-tertiary);
+    padding: 2px 4px;
+}
+
+/* ─── 空状態・フッター ─────────────────────────────────── */
+
+.dennoko-root .eia-empty {
+    -unity-text-align: middle-center;
+    white-space: normal;
+    padding: 40px 20px;
+    color: var(--dennoko-text-tertiary);
+}
+
+.dennoko-root .eia-footer {
+    flex-direction: row;
+    align-items: center;
+    padding: 6px 10px;
+    margin-bottom: 4px;
+}
+
+.dennoko-root .eia-summary {
+    font-size: 10px;
+    color: var(--dennoko-text-tertiary);
+}
+
+.dennoko-root .unity-button.eia-more-button {
+    margin: 4px 8px 8px 8px;
+}
+
+/* ─── 設定パネル ───────────────────────────────────────── */
+
+.dennoko-root .eia-settings-row {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 2px;
+}
+
+.dennoko-root .eia-settings-row .unity-base-field {
+    flex-grow: 1;
+    flex-shrink: 1;
+}
+
+.dennoko-root .eia-hint {
+    font-size: 10px;
+    color: var(--dennoko-text-tertiary);
+    white-space: normal;
+    margin: 2px 0 6px 0;
+}
